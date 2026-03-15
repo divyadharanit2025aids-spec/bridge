@@ -19,7 +19,7 @@ const CitizenDashboard = () => {
     const fetch = async () => {
       try {
         const { data: statsData } = await supabase.rpc('get_citizen_stats', { p_user_id: user.id });
-        setStats(statsData as CitizenStats);
+        setStats(statsData as unknown as CitizenStats);
         const { data } = await supabase.from('complaints').select('*').eq('submitted_by', user.id).order('created_at', { ascending: false }).limit(5);
         setRecent((data as Complaint[]) || []);
       } catch (e) { console.error(e); }
