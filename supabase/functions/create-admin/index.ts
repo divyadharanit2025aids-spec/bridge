@@ -15,13 +15,17 @@ Deno.serve(async (req) => {
     const existing = existingUsers?.users?.find((u: any) => u.email === email);
 
     if (existing) {
-      // Update profile to admin
+      // Reset password and update profile
+      await supabaseAdmin.auth.admin.updateUserById(existing.id, {
+        password,
+        email_confirm: true,
+      });
       await supabaseAdmin
         .from("profiles")
         .update({ role: "admin", full_name: "CivicBridge Admin", city: "Chennai", state: "Tamil Nadu" })
         .eq("id", existing.id);
 
-      return new Response(JSON.stringify({ message: "Admin already exists, role updated", email, password }), {
+      return new Response(JSON.stringify({ message: "Admin password reset and role updated", email, password }), {
         headers: { "Content-Type": "application/json" },
       });
     }
@@ -36,7 +40,6 @@ Deno.serve(async (req) => {
 
     if (error) throw error;
 
-    // Ensure profile has admin role
     await supabaseAdmin
       .from("profiles")
       .update({ role: "admin", full_name: "CivicBridge Admin", city: "Chennai", state: "Tamil Nadu" })
