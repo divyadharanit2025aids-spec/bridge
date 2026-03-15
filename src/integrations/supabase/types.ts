@@ -392,6 +392,7 @@ export type Database = {
       get_category_stats: { Args: never; Returns: Json }
       get_citizen_stats: { Args: { p_user_id: string }; Returns: Json }
       get_daily_trend: { Args: never; Returns: Json }
+      is_admin: { Args: never; Returns: boolean }
       toggle_upvote: {
         Args: { p_complaint_id: string; p_user_id: string }
         Returns: Json
