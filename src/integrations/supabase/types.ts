@@ -388,11 +388,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_admin_chat_list: { Args: never; Returns: Json }
       get_admin_stats: { Args: never; Returns: Json }
       get_category_stats: { Args: never; Returns: Json }
       get_citizen_stats: { Args: { p_user_id: string }; Returns: Json }
       get_daily_trend: { Args: never; Returns: Json }
+      get_public_stats: { Args: never; Returns: Json }
+      get_status_stats: { Args: never; Returns: Json }
       is_admin: { Args: never; Returns: boolean }
+      mark_all_notifications_read: {
+        Args: { p_user_id: string }
+        Returns: undefined
+      }
       toggle_upvote: {
         Args: { p_complaint_id: string; p_user_id: string }
         Returns: Json
