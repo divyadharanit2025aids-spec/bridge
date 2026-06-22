@@ -1,8 +1,8 @@
-# Welcome to your Lovable project
+# Civic Bridge
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**GitHub**: https://github.com/divyadharanit2025aids-spec/bridge
 
 ## How can I edit this code?
 
