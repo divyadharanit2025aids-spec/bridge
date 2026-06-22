@@ -7,8 +7,8 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    const email = "admin@civicbridge.in";
-    const password = "Admin@123";
+    const email = "admin@civic.com";
+    const password = "Civic@123";
 
     // Check if user already exists
     const { data: existingUsers } = await supabaseAdmin.auth.admin.listUsers();
